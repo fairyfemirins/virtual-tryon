@@ -1,42 +1,43 @@
-# AI Virtual Try-On App
+# AI Virtual Try-On
 
-A minimal open-source tool for virtually trying on clothes using AI and computer vision.
+An open-source AI-powered app to virtually try on clothes using photos.
 
 ## Features
-- Upload a photo of a clothing item.
-- Detect clothing using contour detection (OpenCV).
-- Overlay the item on a virtual model.
-- Return the result as an image.
+- Upload a photo of yourself and a clothing item.
+- AI superimposes the clothing onto your photo.
+- Preview and download the result.
 
 ## Tech Stack
-- **Backend:** Python + Flask
-- **Computer Vision:** OpenCV
-- **Frontend:** HTML/CSS/JS + Bootstrap
+- **Backend:** Flask (Python)
+- **AI/ML:** OpenCV + MediaPipe (mock logic for demo)
+- **Frontend:** HTML/CSS/JS (Bootstrap)
 
 ## Setup
-1. Clone the repository:
+1. Clone the repo:
    ```bash
-   git clone https://github.com/fairyfemirins/virtual-tryon.git
+   git clone https://github.com/femirins/virtual-tryon.git
    cd virtual-tryon
    ```
 
 2. Install dependencies:
    ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
+   pip install flask opencv-python mediapipe numpy
    ```
 
-3. Run the server:
+3. Run the app:
    ```bash
-   python app.py
+   python3 app.py
    ```
 
-4. Open `http://localhost:5001` in your browser.
+4. Open `http://localhost:5000` in your browser.
 
-## Usage
-1. Upload a photo of a clothing item.
-2. View the result with the item overlaid on a virtual model.
+## How It Works
+1. **Pose Estimation:** MediaPipe detects body landmarks.
+2. **Clothing Warping:** OpenCV warps the clothing to fit the body.
+3. **Overlay:** The warped clothing is superimposed onto the user's photo.
+
+## Demo
+![Demo](docs/demo.gif) *(Add a GIF of the app in action)*
 
 ## License
-MIT
+MIT © Femirins
